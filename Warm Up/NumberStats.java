@@ -21,7 +21,11 @@ public class NumberStats {
             if(input.equals("done")){
                 break;
             }else{
-                mylist.add(Integer.parseInt(input));
+                try{
+                    mylist.add(Integer.parseInt(input));
+                }catch(NumberFormatException e){
+                    
+                }
             }
         }
 
@@ -94,7 +98,21 @@ public class NumberStats {
 
     // TODO step 2: average as a decimal number
     public static double average(int[] numbers) {
-        return sum(numbers) / numbers.length;
+        return (double) sum(numbers) / numbers.length;
+    }
+
+    //Extra, give back sotred array (lets say ascending)
+    public static int[] sorted(int[] numbers){
+        for(int i = 0; i < numbers.length; i++){
+            for(int j = i + 1; j < numbers.length -1; j++){
+                if(numbers[j] < numbers[i]){
+                    int temp = numbers[i];
+                    numbers[i] = numbers[j];
+                    numbers[j] = temp;
+                }
+            }
+        }
+        return numbers;
     }
 
     // ---------------------------------------------------------------
@@ -114,6 +132,7 @@ public class NumberStats {
         check("countEvens {-2,-3,0}", countEvens(new int[]{-2, -3, 0}), 2);
         check("average {1,2}", average(new int[]{1, 2}), 1.5);
         check("average {4,-2,10}", average(new int[]{4, -2, 10}), 4.0);
+        checkarray("sorted {5,3,-3,0,10}", sorted(new int[]{5,3,-3,0,10}), new int[]{-3,0,3,5,10});
         System.out.println("\n" + passed + " / " + total + " checks passed");
     }
 
@@ -124,6 +143,24 @@ public class NumberStats {
             System.out.println("PASS  " + name);
         } else {
             System.out.println("FAIL  " + name + "  expected " + expected + " but got " + actual);
+        }
+    }
+
+    private static void checkarray(String name, int[] actual, int[] expected) {
+        total++;
+        boolean flag = true;
+
+        for(int i = 0; i < actual.length; i++){
+            if(Math.abs(actual[i] - expected[i]) < 0.0001){
+                System.out.println("PASS " + name);
+            }else{
+                System.out.println("FAIL " + name + " expected " + expected[i] + " but got " + actual[i]);
+                flag = false;
+            }
+        }
+        
+        if(flag == true){
+            passed ++;
         }
     }
 }
